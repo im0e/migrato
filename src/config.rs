@@ -82,6 +82,18 @@ pub struct CliArgs {
     /// Reset progress for specified tables
     #[arg(long)]
     pub reset_progress: bool,
+
+    /// Disable foreign key checks during migration
+    #[arg(long, default_value = "false")]
+    pub disable_foreign_keys: bool,
+
+    /// Use INSERT IGNORE to skip duplicate key errors
+    #[arg(long, default_value = "false")]
+    pub ignore_duplicates: bool,
+
+    /// Truncate tables before migration (removes all existing data)
+    #[arg(long, default_value = "false")]
+    pub truncate_tables: bool,
 }
 
 /// Runtime configuration derived from CLI args and environment.
@@ -115,6 +127,9 @@ pub struct MigrationConfig {
     pub max_retries: u32,
     pub show_progress: bool,
     pub reset_progress: bool,
+    pub disable_foreign_keys: bool,
+    pub ignore_duplicates: bool,
+    pub truncate_tables: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -148,6 +163,9 @@ impl From<CliArgs> for Config {
                 tables: args.tables,
                 dry_run: args.dry_run,
                 skip_schema_validation: args.skip_schema_validation,
+                disable_foreign_keys: args.disable_foreign_keys,
+                ignore_duplicates: args.ignore_duplicates,
+                truncate_tables: args.truncate_tables,
                 resume: args.resume,
                 max_retries: args.max_retries,
                 show_progress: args.progress,
@@ -222,6 +240,9 @@ mod tests {
                 max_retries: 3,
                 show_progress: true,
                 reset_progress: false,
+                disable_foreign_keys: false,
+                ignore_duplicates: false,
+                truncate_tables: false,
             },
             logging_config: LoggingConfig {
                 level: "info".to_string(),

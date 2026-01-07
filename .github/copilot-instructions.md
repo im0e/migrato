@@ -35,6 +35,11 @@ High-performance database migration tool with connection pooling, parallel proce
 - SQL injection prevention: table names escaped with backticks after validation
 - No direct string interpolation in SQL queries without validation
 
+### Data Type Conversion
+- **DateTime handling**: ISO 8601 strings with timezone (from SQLite TEXT) are converted to MariaDB DATETIME format
+- Conversion in `convert_sqlite_to_mysql_value()`: parses RFC3339, reformats to `YYYY-MM-DD HH:MM:SS.ffffff`
+- Example: `2026-01-05T23:15:26.058986+00:00` → `2026-01-05 23:15:26.058986`
+
 ### Progress Tracking
 - Resumes from last successful rowid per table
 - Uses SQLite's `rowid` (implicit primary key) for range-based iteration
@@ -53,6 +58,9 @@ cargo run -- -s data.sqlite -u user -p pass -d mydb  # Debug build
 --reset-progress       # Clear progress for retry
 -t table1,table2       # Migrate specific tables
 -b 5000                # Adjust batch size (default 2000)
+--disable-foreign-keys # Disable FK checks during migration (enables parallel migration of related tables)
+--ignore-duplicates    # Use INSERT IGNORE to skip duplicate key errors
+--truncate-tables      # Truncate tables before migration (removes all existing data)
 ```
 
 ### Testing
@@ -87,6 +95,10 @@ cargo test -- --nocapture  # Show test output
 3. **Schema validation**: Column order matters by default; names must match exactly
 4. **Batch sizing**: Larger batches = better throughput but higher memory usage (test with your data)
 5. **Resume behavior**: Default is `--resume`, use `--reset-progress` to start fresh
+6. **DateTime conversion**: SQLite TEXT values in ISO 8601 format are auto-detected and converted to MariaDB DATETIME format
+7. **Foreign key constraints**: Use `--disable-foreign-keys` to allow parallel migration of tables with FK relationships; FK checks are re-enabled after each table completes
+8. **Duplicate keys**: Use `--ignore-duplicates` to employ INSERT IGNORE and skip duplicate key constraint violations
+9. **Table truncation**: Use `--truncate-tables` to remove all existing data before migration; combines well with `--disable-foreign-keys` for clean re-imports
 
 ## Testing Patterns
 

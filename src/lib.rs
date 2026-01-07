@@ -13,11 +13,13 @@
 //! ## Basic Usage
 //!
 //! ```no_run
-//! use sqlite_to_mariadb_migrator::{Config, MigrationEngine, ConnectionPools};
+//! use migrato::{Config, CliArgs, MigrationEngine, ConnectionPools};
+//! use clap::Parser;
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! // Load configuration
-//! let config = Config::from_env()?;
+//! // Parse CLI arguments and create config
+//! let args = CliArgs::parse();
+//! let config = Config::from(args);
 //!
 //! // Create connection pools
 //! let pools = ConnectionPools::new(&config)?;

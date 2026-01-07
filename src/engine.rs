@@ -208,6 +208,29 @@ impl MigrationEngine {
         let sqlite_conn = self.pools.get_sqlite_conn()?;
         let mut maria_conn = self.pools.get_mariadb_conn()?;
 
+        // Disable foreign key checks if requested
+        if self.config.migration_config.disable_foreign_keys {
+            maria_conn
+                .query_drop("SET FOREIGN_KEY_CHECKS=0")
+                .map_err(|e| MigrationError::MariaDbError {
+                    table: table_name.to_string(),
+                    source: e,
+                })?;
+            debug!("Foreign key checks disabled for table '{}'", table_name);
+        }
+
+        // Truncate table if requested
+        if self.config.migration_config.truncate_tables {
+            let truncate_query = format!("TRUNCATE TABLE `{}`", table_name);
+            maria_conn
+                .query_drop(&truncate_query)
+                .map_err(|e| MigrationError::MariaDbError {
+                    table: table_name.to_string(),
+                    source: e,
+                })?;
+            info!("Table '{}' truncated (existing data removed)", table_name);
+        }
+
         // Check progress
         let progress = ProgressTracker::get_progress(&sqlite_conn, table_name)?;
         if progress.should_skip(self.config.migration_config.resume) {
@@ -250,6 +273,17 @@ impl MigrationEngine {
         stats.rows_migrated = rows_migrated;
         stats.status = MigrationStatus::Completed;
         stats.end_time = Some(chrono::Utc::now());
+
+        // Re-enable foreign key checks if they were disabled
+        if self.config.migration_config.disable_foreign_keys {
+            maria_conn
+                .query_drop("SET FOREIGN_KEY_CHECKS=1")
+                .map_err(|e| MigrationError::MariaDbError {
+                    table: table_name.to_string(),
+                    source: e,
+                })?;
+            debug!("Foreign key checks re-enabled for table '{}'", table_name);
+        }
 
         ProgressTracker::mark_completed(&sqlite_conn, table_name, rows_migrated)?;
 
@@ -303,9 +337,14 @@ impl MigrationEngine {
         );
 
         let placeholders = vec!["?"; col_names.len()].join(", ");
+        let insert_prefix = if self.config.migration_config.ignore_duplicates {
+            "INSERT IGNORE INTO"
+        } else {
+            "INSERT INTO"
+        };
         let insert_query = format!(
-            "INSERT INTO `{}` ({}) VALUES ({})",
-            table_name, col_list, placeholders
+            "{} `{}` ({}) VALUES ({})",
+            insert_prefix, table_name, col_list, placeholders
         );
 
         loop {
@@ -443,7 +482,18 @@ impl MigrationEngine {
             SqliteValue::Null => mysql::Value::NULL,
             SqliteValue::Integer(i) => mysql::Value::Int(*i),
             SqliteValue::Real(f) => mysql::Value::Double(*f),
-            SqliteValue::Text(s) => mysql::Value::Bytes(s.as_bytes().to_vec()),
+            SqliteValue::Text(s) => {
+                // Try to parse as datetime with timezone (ISO 8601 format)
+                // MariaDB DATETIME columns don't support timezone, need to convert format
+                if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(s) {
+                    // Convert to MariaDB-compatible format: 'YYYY-MM-DD HH:MM:SS.ffffff'
+                    let formatted = dt.format("%Y-%m-%d %H:%M:%S%.6f").to_string();
+                    mysql::Value::Bytes(formatted.into_bytes())
+                } else {
+                    // Not a datetime, use as-is
+                    mysql::Value::Bytes(s.as_bytes().to_vec())
+                }
+            }
             SqliteValue::Blob(b) => mysql::Value::Bytes(b.clone()),
         }
     }

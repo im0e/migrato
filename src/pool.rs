@@ -144,7 +144,7 @@ impl ConnectionPools {
         // Test SQLite
         let sqlite_conn = self.get_sqlite_conn()?;
         sqlite_conn
-            .execute("SELECT 1", [])
+            .query_row("SELECT 1", [], |row| row.get::<_, i32>(0))
             .map_err(|e| MigrationError::SqliteError {
                 table: "connection_test".to_string(),
                 source: e,
