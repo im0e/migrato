@@ -1,13 +1,13 @@
 /target
 
-.DS_Store
+/.DS_Store
 
 /.github
 
 /build
 /create
 /target
+/data
 
-
-.env
-.venv
+/.env
+/.venv
