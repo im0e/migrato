@@ -2,11 +2,11 @@
 
 .DS_Store
 
-.github
+/.github
 
-./build
-./create
-./target
+/build
+/create
+/target
 
 
 .env
