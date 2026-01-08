@@ -1,0 +1,120 @@
+2026-01-07T16:44:03.612813Z  INFO SQLite to MariaDB Migration Tool
+2026-01-07T16:44:03.613115Z  INFO ================================
+2026-01-07T16:44:03.613139Z  INFO SQLite source: ./data/ai_profiles.sqlite
+2026-01-07T16:44:03.613176Z  INFO MariaDB target: 192.168.100.25:3306/xwnyxqcceh
+2026-01-07T16:44:03.613214Z  INFO Batch size: 2000
+2026-01-07T16:44:03.613230Z  INFO Parallel jobs: 4
+2026-01-07T16:44:03.613246Z  INFO Pool size: 10
+2026-01-07T16:44:03.613261Z  INFO 
+2026-01-07T16:44:03.613280Z  INFO Initializing connection pools...
+2026-01-07T16:44:03.613299Z  INFO Initializing connection pools...
+2026-01-07T16:44:06.320174Z  INFO Connection pools initialized (SQLite: 1, MariaDB: 10)
+2026-01-07T16:44:06.320398Z  INFO Running pre-flight checks...
+2026-01-07T16:44:06.320560Z  INFO Verifying database connections...
+2026-01-07T16:44:06.610171Z  INFO Database connections verified successfully
+2026-01-07T16:44:07.310312Z  INFO Target database: MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1-log (max_connections: 3000)
+2026-01-07T16:44:07.310478Z  INFO ✓ Pre-flight checks passed
+2026-01-07T16:44:07.310517Z  INFO Starting migration process...
+2026-01-07T16:44:07.310954Z  INFO Found 4 tables to migrate
+2026-01-07T16:44:07.312020Z  INFO Progress reset for table 'ai_profile_generic_relation'
+2026-01-07T16:44:07.312065Z  INFO Progress reset for table 'ai_profile_generics'
+2026-01-07T16:44:07.312095Z  INFO Progress reset for table 'ai_profile_product_ids'
+2026-01-07T16:44:07.312861Z  INFO Progress reset for table 'ai_profiles'
+2026-01-07T16:44:07.312878Z  INFO Progress reset for all tables
+2026-01-07T16:44:07.313210Z  INFO Starting migration for table 'ai_profile_generics'
+2026-01-07T16:44:07.313211Z  INFO Starting migration for table 'ai_profile_generic_relation'
+2026-01-07T16:44:07.313216Z  INFO Starting migration for table 'ai_profile_product_ids'
+2026-01-07T16:44:07.313217Z  INFO Starting migration for table 'ai_profiles'
+2026-01-07T16:44:08.110119Z  INFO Schema validation passed for table 'ai_profile_generics' (6 columns)
+2026-01-07T16:44:08.116217Z  INFO Table 'ai_profile_generics': 3923 rows to migrate (resuming from rowid 0)
+2026-01-07T16:44:37.318058Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:44:37.318059Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:44:37.318067Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:07.425126Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:07.427851Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:07.429016Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:37.633449Z ERROR Failed to migrate table 'ai_profile_generic_relation': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:37.633599Z ERROR Failed to migrate table 'ai_profile_product_ids': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:45:37.636540Z ERROR Failed to migrate table 'ai_profiles': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:07.636899Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:07.638150Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:07.638152Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:37.742594Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:37.743403Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:46:37.744137Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-07T16:53:19.818419Z  INFO Table 'ai_profile_generics' marked as completed
+2026-01-07T16:53:19.819819Z  INFO ✓ Table 'ai_profile_generics' completed: 3923 rows migrated in 552.38s (7 rows/s)
+2026-01-07T16:53:19.958194Z  INFO ============================================================
+2026-01-07T16:53:19.958314Z  INFO MIGRATION SUMMARY
+2026-01-07T16:53:19.958348Z  INFO ============================================================
+2026-01-07T16:53:19.958379Z  INFO Total tables processed: 1
+2026-01-07T16:53:19.958400Z  INFO   Completed: 1
+2026-01-07T16:53:19.958418Z  INFO   Skipped: 0
+2026-01-07T16:53:19.958435Z  INFO   Failed: 0
+2026-01-07T16:53:19.958451Z  INFO Total rows migrated: 3923
+2026-01-07T16:53:19.958470Z  INFO 
+2026-01-07T16:53:19.958484Z  INFO Per-table statistics:
+2026-01-07T16:53:19.958520Z  INFO   ai_profile_generics - 3923 rows in 552.38s (7 rows/s)
+2026-01-07T16:53:19.958549Z  INFO ============================================================
+2026-01-07T16:53:19.958790Z  INFO 
+2026-01-07T16:53:19.959184Z  INFO Migration completed successfully!
+2026-01-07T16:53:19.959400Z  INFO Total tables migrated: 1
+2026-01-07T16:53:19.959432Z  INFO Total rows migrated: 3923
+2026-01-07T16:53:19.962083Z  INFO Migration completed successfully!
+2026-01-08T14:07:13.712351Z  INFO SQLite to MariaDB Migration Tool
+2026-01-08T14:07:13.712658Z  INFO ================================
+2026-01-08T14:07:13.712669Z  INFO SQLite source: ./data/ai_profiles.sqlite
+2026-01-08T14:07:13.712689Z  INFO MariaDB target: 192.168.100.25:3306/xwnyxqcceh
+2026-01-08T14:07:13.712706Z  INFO Batch size: 2000
+2026-01-08T14:07:13.712711Z  INFO Parallel jobs: 4
+2026-01-08T14:07:13.712717Z  INFO Pool size: 10
+2026-01-08T14:07:13.712722Z  INFO 
+2026-01-08T14:07:13.712726Z  INFO Initializing connection pools...
+2026-01-08T14:07:13.712732Z  INFO Initializing connection pools...
+2026-01-08T14:07:43.715165Z ERROR Migration failed: Database connection failed: Failed to create MariaDB pool: DriverError { Could not connect: connection timeout }
+2026-01-08T14:07:43.715383Z ERROR Check migration.log for details
+2026-01-08T14:10:07.908372Z  INFO SQLite to MariaDB Migration Tool
+2026-01-08T14:10:07.908801Z  INFO ================================
+2026-01-08T14:10:07.908823Z  INFO SQLite source: ./data/ai_profiles.sqlite
+2026-01-08T14:10:07.908860Z  INFO MariaDB target: 192.168.100.25:3306/xwnyxqcceh
+2026-01-08T14:10:07.908911Z  INFO Batch size: 2000
+2026-01-08T14:10:07.908927Z  INFO Parallel jobs: 4
+2026-01-08T14:10:07.908946Z  INFO Pool size: 10
+2026-01-08T14:10:07.908961Z  INFO 
+2026-01-08T14:10:07.908974Z  INFO Initializing connection pools...
+2026-01-08T14:10:07.908993Z  INFO Initializing connection pools...
+2026-01-08T14:10:10.076764Z  INFO Connection pools initialized (SQLite: 1, MariaDB: 10)
+2026-01-08T14:10:10.076848Z  INFO Running pre-flight checks...
+2026-01-08T14:10:10.076910Z  INFO Verifying database connections...
+2026-01-08T14:10:10.280554Z  INFO Database connections verified successfully
+2026-01-08T14:10:10.807093Z  INFO Target database: MariaDB 10.6.22-MariaDB-0ubuntu0.22.04.1-log (max_connections: 3000)
+2026-01-08T14:10:10.807316Z  INFO ✓ Pre-flight checks passed
+2026-01-08T14:10:10.807374Z  INFO Starting migration process...
+2026-01-08T14:10:10.808032Z  INFO Found 4 tables to migrate
+2026-01-08T14:10:10.809321Z  INFO Progress reset for table 'ai_profile_generic_relation'
+2026-01-08T14:10:10.811050Z  INFO Progress reset for table 'ai_profile_generics'
+2026-01-08T14:10:10.811184Z  INFO Progress reset for table 'ai_profile_product_ids'
+2026-01-08T14:10:10.811262Z  INFO Progress reset for table 'ai_profiles'
+2026-01-08T14:10:10.811293Z  INFO Progress reset for all tables
+2026-01-08T14:10:10.811795Z  INFO Starting migration for table 'ai_profile_product_ids'
+2026-01-08T14:10:10.811810Z  INFO Starting migration for table 'ai_profile_generics'
+2026-01-08T14:10:10.811814Z  INFO Starting migration for table 'ai_profiles'
+2026-01-08T14:10:10.811814Z  INFO Starting migration for table 'ai_profile_generic_relation'
+2026-01-08T14:10:11.161919Z  INFO Table 'ai_profile_product_ids' truncated (existing data removed)
+2026-01-08T14:10:11.567970Z  INFO Schema validation passed for table 'ai_profile_product_ids' (5 columns)
+2026-01-08T14:10:11.993952Z  INFO Table 'ai_profile_product_ids': 1363930 rows to migrate (resuming from rowid 0)
+2026-01-08T14:10:40.815399Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:10:40.815387Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:10:40.815393Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:10.918601Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:10.921448Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:10.924235Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:41.122871Z ERROR Failed to migrate table 'ai_profiles': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:41.130653Z ERROR Failed to migrate table 'ai_profile_generic_relation': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:11:41.130821Z ERROR Failed to migrate table 'ai_profile_generics': Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:11.128296Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:11.135020Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:11.135144Z  WARN Operation failed (attempt 1/3), retrying in 100ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:41.237617Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:41.244154Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T14:12:41.244472Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection

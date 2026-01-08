@@ -44,7 +44,12 @@ impl ConnectionPools {
     ///
     /// SQLite uses a single connection to avoid locking issues.
     fn create_sqlite_pool(path: &Path, size: u32) -> Result<R2d2Pool<SqliteConnectionManager>> {
-        let manager = SqliteConnectionManager::file(path);
+        let manager = SqliteConnectionManager::file(path)
+            .with_init(|conn| {
+                // Set busy timeout to 30 seconds to handle concurrent access
+                conn.execute("PRAGMA busy_timeout = 30000", [])
+                    .map(|_| ())
+            });
 
         R2d2Pool::builder()
             .max_size(size)
