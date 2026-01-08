@@ -118,3 +118,86 @@
 2026-01-08T14:12:41.237617Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
 2026-01-08T14:12:41.244154Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
 2026-01-08T14:12:41.244472Z  WARN Operation failed (attempt 2/3), retrying in 200ms: Database connection failed: Failed to get SQLite connection: timed out waiting for connection
+2026-01-08T15:43:06.237104Z  INFO SQLite to MariaDB Migration Tool
+2026-01-08T15:43:06.238187Z  INFO ================================
+2026-01-08T15:43:06.238213Z  INFO SQLite source: ./data/ai_profiles.sqlite
+2026-01-08T15:43:06.238250Z  INFO MariaDB target: localhost:3306/template
+2026-01-08T15:43:06.238287Z  INFO Batch size: 2000
+2026-01-08T15:43:06.238304Z  INFO Parallel jobs: 4
+2026-01-08T15:43:06.238320Z  INFO Pool size: 10
+2026-01-08T15:43:06.238347Z  INFO 
+2026-01-08T15:43:06.238359Z  INFO Initializing connection pools...
+2026-01-08T15:43:06.238375Z  INFO Initializing connection pools...
+2026-01-08T15:43:06.240445Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:43:06.646018Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:43:07.452069Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:43:09.053981Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:43:12.256718Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:43:18.660168Z ERROR Execute returned results - did you mean to call query?
+2026-01-08T15:44:02.711595Z  INFO SQLite to MariaDB Migration Tool
+2026-01-08T15:44:02.712528Z  INFO ================================
+2026-01-08T15:44:02.712575Z  INFO SQLite source: ./data/ai_profiles.sqlite
+2026-01-08T15:44:02.712614Z  INFO MariaDB target: localhost:3306/template
+2026-01-08T15:44:02.712651Z  INFO Batch size: 2000
+2026-01-08T15:44:02.712668Z  INFO Parallel jobs: 4
+2026-01-08T15:44:02.712684Z  INFO Pool size: 10
+2026-01-08T15:44:02.712699Z  INFO 
+2026-01-08T15:44:02.712722Z  INFO Initializing connection pools...
+2026-01-08T15:44:02.712743Z  INFO Initializing connection pools...
+2026-01-08T15:44:02.752179Z  INFO Connection pools initialized (SQLite: 1, MariaDB: 10)
+2026-01-08T15:44:02.752244Z  INFO Running pre-flight checks...
+2026-01-08T15:44:02.752303Z  INFO Verifying database connections...
+2026-01-08T15:44:02.753989Z  INFO Database connections verified successfully
+2026-01-08T15:44:02.760504Z  INFO Target database: MariaDB 12.1.2-MariaDB (max_connections: 151)
+2026-01-08T15:44:02.760679Z  INFO ✓ Pre-flight checks passed
+2026-01-08T15:44:02.760737Z  INFO Starting migration process...
+2026-01-08T15:44:02.761065Z  INFO Found 4 tables to migrate
+2026-01-08T15:44:02.761360Z  INFO Progress reset for table 'ai_profile_generic_relation'
+2026-01-08T15:44:02.761397Z  INFO Progress reset for table 'ai_profile_generics'
+2026-01-08T15:44:02.761840Z  INFO Progress reset for table 'ai_profile_product_ids'
+2026-01-08T15:44:02.761885Z  INFO Progress reset for table 'ai_profiles'
+2026-01-08T15:44:02.761898Z  INFO Progress reset for all tables
+2026-01-08T15:44:02.762113Z  INFO Starting migration for table 'ai_profile_generic_relation'
+2026-01-08T15:44:02.762115Z  INFO Starting migration for table 'ai_profile_generics'
+2026-01-08T15:44:02.762133Z  INFO Starting migration for table 'ai_profiles'
+2026-01-08T15:44:02.762114Z  INFO Starting migration for table 'ai_profile_product_ids'
+2026-01-08T15:44:02.792828Z  INFO Table 'ai_profile_generic_relation' truncated (existing data removed)
+2026-01-08T15:44:02.796969Z  INFO Schema validation passed for table 'ai_profile_generic_relation' (5 columns)
+2026-01-08T15:44:02.824436Z  INFO Table 'ai_profile_generic_relation': 95423 rows to migrate (resuming from rowid 0)
+2026-01-08T15:44:05.143557Z  INFO Table 'ai_profile_generic_relation' marked as completed
+2026-01-08T15:44:05.143584Z  INFO ✓ Table 'ai_profile_generic_relation' completed: 95423 rows migrated in 2.38s (40077 rows/s)
+2026-01-08T15:44:05.144669Z  INFO Table 'ai_profile_generics' truncated (existing data removed)
+2026-01-08T15:44:05.145691Z  INFO Schema validation passed for table 'ai_profile_generics' (6 columns)
+2026-01-08T15:44:05.147751Z  INFO Table 'ai_profile_generics': 3923 rows to migrate (resuming from rowid 0)
+2026-01-08T15:44:05.252465Z  INFO Table 'ai_profile_generics' marked as completed
+2026-01-08T15:44:05.252493Z  INFO ✓ Table 'ai_profile_generics' completed: 3923 rows migrated in 2.49s (1576 rows/s)
+2026-01-08T15:44:05.254862Z  INFO Table 'ai_profiles' truncated (existing data removed)
+2026-01-08T15:44:05.255724Z  INFO Schema validation passed for table 'ai_profiles' (24 columns)
+2026-01-08T15:44:05.272251Z  INFO Table 'ai_profiles': 82860 rows to migrate (resuming from rowid 0)
+2026-01-08T15:44:10.148618Z  INFO Table 'ai_profiles' marked as completed
+2026-01-08T15:44:10.148824Z  INFO ✓ Table 'ai_profiles' completed: 82860 rows migrated in 7.39s (11219 rows/s)
+2026-01-08T15:44:10.150136Z  INFO Table 'ai_profile_product_ids' truncated (existing data removed)
+2026-01-08T15:44:10.150937Z  INFO Schema validation passed for table 'ai_profile_product_ids' (5 columns)
+2026-01-08T15:44:10.459733Z  INFO Table 'ai_profile_product_ids': 1363930 rows to migrate (resuming from rowid 0)
+2026-01-08T15:44:43.714494Z  INFO Table 'ai_profile_product_ids' marked as completed
+2026-01-08T15:44:43.715209Z  INFO ✓ Table 'ai_profile_product_ids' completed: 1363930 rows migrated in 40.95s (33306 rows/s)
+2026-01-08T15:44:43.715382Z  INFO ============================================================
+2026-01-08T15:44:43.715397Z  INFO MIGRATION SUMMARY
+2026-01-08T15:44:43.715405Z  INFO ============================================================
+2026-01-08T15:44:43.715414Z  INFO Total tables processed: 4
+2026-01-08T15:44:43.715420Z  INFO   Completed: 4
+2026-01-08T15:44:43.715425Z  INFO   Skipped: 0
+2026-01-08T15:44:43.715430Z  INFO   Failed: 0
+2026-01-08T15:44:43.715435Z  INFO Total rows migrated: 1546136
+2026-01-08T15:44:43.715441Z  INFO 
+2026-01-08T15:44:43.715445Z  INFO Per-table statistics:
+2026-01-08T15:44:43.715452Z  INFO   ai_profile_generic_relation - 95423 rows in 2.38s (40077 rows/s)
+2026-01-08T15:44:43.715460Z  INFO   ai_profile_generics - 3923 rows in 2.49s (1576 rows/s)
+2026-01-08T15:44:43.715467Z  INFO   ai_profiles - 82860 rows in 7.39s (11219 rows/s)
+2026-01-08T15:44:43.715474Z  INFO   ai_profile_product_ids - 1363930 rows in 40.95s (33306 rows/s)
+2026-01-08T15:44:43.715482Z  INFO ============================================================
+2026-01-08T15:44:43.715489Z  INFO 
+2026-01-08T15:44:43.715494Z  INFO Migration completed successfully!
+2026-01-08T15:44:43.715499Z  INFO Total tables migrated: 4
+2026-01-08T15:44:43.715505Z  INFO Total rows migrated: 1546136
+2026-01-08T15:44:43.715704Z  INFO Migration completed successfully!

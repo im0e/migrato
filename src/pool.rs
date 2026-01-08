@@ -47,8 +47,7 @@ impl ConnectionPools {
         let manager = SqliteConnectionManager::file(path)
             .with_init(|conn| {
                 // Set busy timeout to 30 seconds to handle concurrent access
-                conn.execute("PRAGMA busy_timeout = 30000", [])
-                    .map(|_| ())
+                conn.busy_timeout(std::time::Duration::from_secs(30))
             });
 
         R2d2Pool::builder()
